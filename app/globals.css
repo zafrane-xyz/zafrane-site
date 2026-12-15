@@ -10,6 +10,9 @@
   --line: rgba(47, 36, 31, 0.18);
   --crimson: #8e1b1e;
   --wine: #5b1416;
+  /* STORIANE: blu notte e argento, dal suo emblema */
+  --navy: #00081e;
+  --silver: #c9ccd4;
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -104,6 +107,26 @@ body {
   background: var(--paper);
   border-color: var(--paper);
   color: var(--wine);
+}
+
+.btn-silver {
+  display: inline-block;
+  padding: 16px 34px;
+  border: 1px solid var(--silver);
+  color: var(--silver);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-silver:hover {
+  background: var(--silver);
+  color: var(--navy);
+}
+
+.btn-silver:focus-visible {
+  outline: 2px solid var(--silver);
+  outline-offset: 4px;
 }
 
 .link {

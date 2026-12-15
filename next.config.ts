@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       })),
       // Pagine delle versioni precedenti.
-      { source: "/caviale", destination: "/", permanent: false },
       { source: "/carrello", destination: "/shop", permanent: true },
       { source: "/storia", destination: "/origine", permanent: true },
       { source: "/professionisti", destination: "/ristorazione", permanent: true },

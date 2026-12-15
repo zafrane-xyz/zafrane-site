@@ -27,6 +27,7 @@ export const MAINTENANCE = false;
 
 export const NAV = [
   { href: "/zafferano", label: "Zafferano" },
+  { href: "/caviale", label: "Caviale" },
   { href: "/origine", label: "Origine" },
   { href: "/ristorazione", label: "Ristorazione" },
   { href: "/shop", label: "Shop" },

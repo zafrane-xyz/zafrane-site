@@ -3,11 +3,21 @@
 import { useState } from "react";
 import { mailto } from "@/lib/site";
 
-export default function SampleForm() {
+const SAFFRON = ["Pistilli Super Negin", "Polvere 100% Sargol", "Pistilli e polvere"];
+
+export default function SampleForm({
+  products = SAFFRON,
+  subject = "Richiesta campione ZAFRANE",
+  cta = "Richiedi campione e quotazione",
+}: {
+  products?: string[];
+  subject?: string;
+  cta?: string;
+}) {
   const [f, setF] = useState({
     locale: "",
     tipo: "Ristorante",
-    prodotto: "Pistilli Super Negin",
+    prodotto: products[0],
     referente: "",
     email: "",
     telefono: "",
@@ -20,7 +30,7 @@ export default function SampleForm() {
   const send = (e: React.FormEvent) => {
     e.preventDefault();
     const body = [
-      "Richiesta campione / quotazione (zafrane.it)",
+      `${subject} (zafrane.it)`,
       "",
       `Locale / azienda: ${f.locale}`,
       `Tipologia: ${f.tipo}`,
@@ -32,7 +42,7 @@ export default function SampleForm() {
       "",
       `Note: ${f.note}`,
     ].join("\n");
-    window.location.href = mailto("Richiesta campione ZAFRANE", body);
+    window.location.href = mailto(subject, body);
   };
 
   return (
@@ -46,9 +56,9 @@ export default function SampleForm() {
         <option>Altro</option>
       </select>
       <select className="field" value={f.prodotto} onChange={set("prodotto")} aria-label="Prodotto di interesse">
-        <option>Pistilli Super Negin</option>
-        <option>Polvere 100% Sargol</option>
-        <option>Pistilli e polvere</option>
+        {products.map((p) => (
+          <option key={p}>{p}</option>
+        ))}
       </select>
       <input required className="field" placeholder="Referente (es. chef, responsabile acquisti)" value={f.referente} onChange={set("referente")} />
       <input required type="email" className="field" placeholder="Email" value={f.email} onChange={set("email")} />
@@ -56,7 +66,7 @@ export default function SampleForm() {
       <input className="field" placeholder="Consumo stimato al mese (facoltativo)" value={f.volume} onChange={set("volume")} />
       <textarea className="field" rows={3} placeholder="Note (facoltative)" value={f.note} onChange={set("note")} />
       <div>
-        <button type="submit" className="btn">Richiedi campione e quotazione</button>
+        <button type="submit" className="btn">{cta}</button>
       </div>
       <p className="label">
         Si aprirà il tuo programma di posta con la richiesta già compilata: premi invio per spedirla.
