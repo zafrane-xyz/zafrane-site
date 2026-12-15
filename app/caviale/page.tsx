@@ -68,7 +68,7 @@ export default function Caviale() {
         </div>
       </section>
 
-      <Section title="Royal Beluga" intro="Il caviale più raro del Caspio: grani grandi, colore grigio, gusto lungo e delicato.">
+      <Section title="Royal Beluga" intro="Tra i caviali più ricercati e pregiati del Caspio: grani grandi, colore grigio, gusto lungo e delicato.">
         <dl className="mx-auto max-w-2xl border-t border-[var(--line)] text-left text-[16px]">
           {SPECS.map(([k, v]) => (
             <div key={k} className="grid gap-1 border-b border-[var(--line)] py-4 md:grid-cols-[200px_1fr] md:gap-8">
