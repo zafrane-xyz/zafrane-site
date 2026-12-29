@@ -23,7 +23,7 @@ export const LEGAL = {
 };
 
 // Se true, TUTTE le pagine mostrano solo la schermata "sito in aggiornamento".
-export const MAINTENANCE = false;
+export const MAINTENANCE = true;
 
 export const NAV = [
   { href: "/zafferano", label: "Zafferano" },
